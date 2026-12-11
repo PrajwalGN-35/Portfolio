@@ -6,6 +6,10 @@ import './index.css';
 
 const rootElement = document.getElementById('root');
 
+if (!rootElement) {
+  throw new Error('Root element not found. Check index.html for the #root element.');
+}
+
 createRoot(rootElement).render(
   <StrictMode>
     <App />
