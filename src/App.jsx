@@ -1,511 +1,518 @@
 import {
   ArrowUpRight,
+  Github,
+  Linkedin,
   Mail,
-  Brain,
+  BrainCircuit,
   Database,
   Code2,
   BarChart3,
-  Github,
-  Linkedin,
   ExternalLink,
-} from "lucide-react";
+  GraduationCap,
+  MapPin,
+  BriefcaseBusiness,
+  Menu,
+  X,
+} from 'lucide-react';
+import { useState } from 'react';
 
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/prajwal-g-n-2b85b8359/";
-
-const GITHUB_URL = "https://github.com/PrajwalGN-35";
-
-const EMAIL = "prajwalgnprajwal7@gmail.com";
+const GITHUB_URL = 'https://github.com/PrajwalGN-35';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/prajwal-g-n-2b85b8359/';
+const EMAIL = 'prajwalgnprajwal7@gmail.com';
 
 const projects = [
   {
-    number: "01",
-    title: "Enterprise Data Reconciliation Engine",
-    subtitle: "DATA ENGINEERING · DATA QUALITY",
+    number: '01',
+    title: 'Enterprise Data Reconciliation Engine',
+    category: 'DATA ENGINEERING · DATA QUALITY',
     description:
-      "An enterprise-focused data quality and cross-system reconciliation platform designed to identify inconsistencies, validate records, resolve matching ambiguities, and prioritize data discrepancies across systems.",
+      'A data quality and cross-system reconciliation platform designed to identify inconsistencies, validate records, generate candidate matches, resolve ambiguity and prioritize data issues.',
     tags: [
-      "Python",
-      "Pandas",
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Pytest",
+      'Python',
+      'Pandas',
+      'FastAPI',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Pytest',
     ],
-    status: "Active Development",
-    github:
-      "https://github.com/PrajwalGN-35/enterprise-data-reconciliation-engine",
+    status: 'Active Development',
+    github: 'https://github.com/PrajwalGN-35/enterprise-data-reconciliation-engine',
+    icon: Database,
   },
   {
-    number: "02",
-    title: "Nova Studio / Nova AI",
-    subtitle: "ARTIFICIAL INTELLIGENCE · GENERATIVE AI",
+    number: '02',
+    title: 'Nova Studio',
+    category: 'ARTIFICIAL INTELLIGENCE · GENERATIVE AI',
     description:
-      "An AI-powered business and startup strategy platform designed to help users evaluate ideas, develop strategies, and make informed business decisions through LLM-powered intelligence.",
+      'An AI-powered business and startup strategy advisor designed to help users explore ideas, evaluate opportunities and approach business decisions with structured AI assistance.',
     tags: [
-      "Artificial Intelligence",
-      "LLM Integration",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "API Development",
+      'Artificial Intelligence',
+      'LLM Integration',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'API Development',
     ],
-    status: "In Development",
-    github: "https://github.com/PrajwalGN-35/NOVASTUDIO",
+    status: 'In Development',
+    github: 'https://github.com/PrajwalGN-35/NOVASTUDIO',
+    icon: BrainCircuit,
   },
 ];
 
-const skills = [
+const skillGroups = [
   {
-    icon: Brain,
-    title: "Artificial Intelligence",
-    items: [
-      "Artificial Intelligence",
-      "Generative AI",
-      "LLM Integration",
-      "AI Agents",
-      "Prompt Engineering",
-      "Microsoft Foundry",
+    title: 'Artificial Intelligence',
+    icon: BrainCircuit,
+    skills: [
+      'Artificial Intelligence',
+      'Generative AI',
+      'LLM Integration',
+      'AI Agents',
+      'Prompt Engineering',
+      'Machine Learning Fundamentals',
     ],
   },
   {
-    icon: Database,
-    title: "Data Science & Engineering",
-    items: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Data Analysis",
-      "Data Visualization",
-      "PostgreSQL",
-      "MySQL",
-    ],
-  },
-  {
-    icon: Code2,
-    title: "Programming & Development",
-    items: [
-      "Python",
-      "C / C++",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "FastAPI",
-      "REST APIs",
-    ],
-  },
-  {
+    title: 'Data Science & Engineering',
     icon: BarChart3,
-    title: "Tools & Technologies",
-    items: [
-      "Git & GitHub",
-      "SQLAlchemy",
-      "Pytest",
-      "Database Management",
-      "API Testing",
-      "Machine Learning",
-      "Data Processing",
+    skills: [
+      'Python',
+      'NumPy',
+      'Pandas',
+      'Data Analysis',
+      'Data Visualization',
+      'PostgreSQL',
+      'MySQL',
+    ],
+  },
+  {
+    title: 'Programming & Development',
+    icon: Code2,
+    skills: [
+      'C',
+      'C++',
+      'Python',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'FastAPI',
+      'REST APIs',
+    ],
+  },
+  {
+    title: 'Tools & Technologies',
+    icon: Database,
+    skills: [
+      'Git & GitHub',
+      'SQLAlchemy',
+      'Pytest',
+      'Database Management',
+      'API Testing',
+      'Data Processing',
+      'HTML',
+      'CSS',
     ],
   },
 ];
 
 const certifications = [
   {
-    title: "Microsoft Applied Skills",
-    description: "Develop an agent with integrated tools",
+    title: 'Develop an Agent with Integrated Tools',
+    issuer: 'Microsoft Applied Skills',
   },
   {
-    title: "GenAI Job Simulation",
-    description: "AI-powered financial chatbot and data analysis",
+    title: 'GenAI Job Simulation',
+    issuer: 'Prwatech',
   },
   {
-    title: "Deloitte Technology Job Simulation",
-    description: "Data processing and telemetry analysis",
+    title: 'Technology Job Simulation',
+    issuer: 'Deloitte · Forage',
   },
   {
-    title: "Data Analysis Using Python",
-    description: "IBM",
+    title: 'Data Analysis Using Python',
+    issuer: 'IBM',
   },
   {
-    title: "Data Visualization Using Python",
-    description: "IBM",
+    title: 'Data Visualization Using Python',
+    issuer: 'IBM',
   },
   {
-    title: "GenAI Powered Data Analytics",
-    description: "Tata / Forage",
+    title: 'GenAI Powered Data Analytics',
+    issuer: 'Tata · Forage',
   },
 ];
 
-function App() {
+const navigation = [
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['About', '#about'],
+  ['Education', '#education'],
+  ['Certifications', '#certifications'],
+  ['Contact', '#contact'],
+];
+
+function SectionHeading({ label, title, description }) {
   return (
-    <div className="site-shell">
-      {/* Navigation */}
+    <div className="section-heading">
+      <span className="eyebrow">{label}</span>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
 
-      <nav className="nav">
-        <div className="nav-inner">
-          <a href="#home" className="logo">
-            PGN<span>.</span>
-          </a>
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-          <div className="nav-links">
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#contact">Contact</a>
+  const closeMenu = () => setMenuOpen(false);
 
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
+  return (
+    <div className="app">
+      <header className="navbar">
+        <a className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark">P</span>
+          <span>Prajwal G N<span className="brand-dot">.</span></span>
+        </a>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
+          {navigation.map(([label, href]) => (
+            <a key={label} href={href} onClick={closeMenu}>
+              {label}
             </a>
-          </div>
-        </div>
-      </nav>
+          ))}
+        </nav>
+
+        <a className="nav-contact" href={`mailto:${EMAIL}`}>
+          Let's Talk <ArrowUpRight size={16} />
+        </a>
+      </header>
 
       <main>
-        {/* Hero Section */}
-
-        <section className="hero" id="home">
-          <div className="hero-inner">
-            <div className="hero-label">
-              <span className="status-dot"></span>
-              AI · DATA SCIENCE · SOFTWARE DEVELOPMENT
+        <section className="hero section-container" id="home">
+          <div className="hero-content">
+            <div className="availability">
+              <span className="availability-dot" />
+              AI & Data Science Student
             </div>
+
+            <p className="hero-intro">HELLO, I'M PRAJWAL G N</p>
 
             <h1>
-              Building with
+              Building with technology.
               <br />
-              <em>technology.</em>
-              <br />
-              Thinking with <em>AI.</em>
+              <span>Thinking with AI.</span>
             </h1>
 
-            <div className="hero-bottom">
-              <p className="hero-description">
-                I'm Prajwal G N, an AI, Data Science and Software
-                Development enthusiast focused on building practical
-                solutions, intelligent systems and technology-driven
-                applications.
-              </p>
+            <p className="hero-description">
+              I am an Artificial Intelligence and Data Science student
+              interested in building intelligent systems, understanding data
+              and developing practical software solutions.
+            </p>
 
-              <div className="hero-actions">
-                <a href="#projects" className="button button-primary">
-                  Explore Projects
-                  <ArrowUpRight size={18} />
-                </a>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">
+                Explore My Work <ArrowUpRight size={18} />
+              </a>
+              <a className="button button-secondary" href={GITHUB_URL} target="_blank" rel="noreferrer">
+                <Github size={18} /> GitHub
+              </a>
+            </div>
 
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button-secondary"
-                >
-                  <Github size={18} />
-                  GitHub
-                </a>
+            <div className="hero-socials">
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <Linkedin size={19} />
+              </a>
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <Github size={19} />
+              </a>
+              <a href={`mailto:${EMAIL}`} aria-label="Email">
+                <Mail size={19} />
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="visual-glow" />
+            <div className="visual-card">
+              <div className="visual-card-top">
+                <span className="visual-label">CURRENT FOCUS</span>
+                <span className="visual-indicator">● ACTIVE</span>
+              </div>
+
+              <div className="visual-icon">
+                <BrainCircuit size={58} strokeWidth={1.2} />
+              </div>
+
+              <h3>Exploring Intelligence</h3>
+              <p>Turning ideas, data and technology into meaningful solutions.</p>
+
+              <div className="visual-divider" />
+
+              <div className="focus-list">
+                <span><BrainCircuit size={16} /> Artificial Intelligence</span>
+                <span><BarChart3 size={16} /> Data Science</span>
+                <span><Code2 size={16} /> Software Engineering</span>
               </div>
             </div>
+
+            <div className="floating-tag tag-one">Python</div>
+            <div className="floating-tag tag-two">AI / ML</div>
+            <div className="floating-tag tag-three">Data</div>
           </div>
         </section>
 
-        {/* Projects Section */}
-
-        <section className="projects-section" id="projects">
-          <div className="section-header">
-            <div>
-              <span className="section-number">01</span>
-              <h2>Featured Projects</h2>
-            </div>
-
-            <p>
-              Two major projects reflecting my interests in
-              Data Engineering, Artificial Intelligence and
-              Software Development.
-            </p>
+        <section className="stats-strip section-container">
+          <div>
+            <strong>8.3/10</strong>
+            <span>Current CGPA</span>
           </div>
+          <div>
+            <strong>AI & DS</strong>
+            <span>Academic Focus</span>
+          </div>
+          <div>
+            <strong>Building</strong>
+            <span>Real-world Projects</span>
+          </div>
+          <div>
+            <strong>Learning</strong>
+            <span>Every Step Forward</span>
+          </div>
+        </section>
 
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <div className="project-number">
-                  {project.number}
-                </div>
+        <section className="section-container content-section" id="projects">
+          <SectionHeading
+            label="WHAT I'M BUILDING"
+            title="Featured Projects"
+            description="A selection of projects where I apply programming, data engineering and AI concepts to practical problems."
+          />
 
-                <div className="project-content">
-                  <span className="project-category">
-                    {project.subtitle}
-                  </span>
+          <div className="project-grid">
+            {projects.map((project) => {
+              const ProjectIcon = project.icon;
 
+              return (
+                <article className="project-card" key={project.number}>
+                  <div className="project-top">
+                    <span className="project-number">{project.number}</span>
+                    <ProjectIcon size={25} />
+                  </div>
+
+                  <span className="project-category">{project.category}</span>
                   <h3>{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
 
-                  <p>{project.description}</p>
-
-                  <div className="project-tags">
+                  <div className="tag-list">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
 
-                  <div className="project-footer">
+                  <div className="project-bottom">
                     <span className="project-status">
+                      <span className="status-dot" />
                       {project.status}
                     </span>
 
                     <a
                       href={project.github}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link"
+                      rel="noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
                     >
-                      <Github size={17} />
-                      View Repository
-                      <ExternalLink size={15} />
+                      View Project <ArrowUpRight size={17} />
                     </a>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="center-action">
+            <a className="text-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
+              Explore more on GitHub <ExternalLink size={16} />
+            </a>
           </div>
         </section>
 
-        {/* Skills Section */}
-
-        <section className="skills-section" id="skills">
-          <div className="section-header">
-            <div>
-              <span className="section-number">02</span>
-              <h2>Technical Skills</h2>
-            </div>
-
-            <p>
-              Technologies, programming languages and tools
-              I work with and continuously develop.
-            </p>
-          </div>
+        <section className="section-container content-section" id="skills">
+          <SectionHeading
+            label="MY TOOLKIT"
+            title="Technical Skills"
+            description="Technologies and concepts I work with and continue to develop."
+          />
 
           <div className="skills-grid">
-            {skills.map((skill) => {
-              const Icon = skill.icon;
+            {skillGroups.map((group) => {
+              const SkillIcon = group.icon;
 
               return (
-                <article className="skill-card" key={skill.title}>
-                  <div className="skill-icon">
-                    <Icon size={25} />
+                <article className="skill-card" key={group.title}>
+                  <div className="skill-heading">
+                    <div className="skill-icon">
+                      <SkillIcon size={23} />
+                    </div>
+                    <h3>{group.title}</h3>
                   </div>
 
-                  <h3>{skill.title}</h3>
-
-                  <ul>
-                    {skill.items.map((item) => (
-                      <li key={item}>{item}</li>
+                  <div className="tag-list">
+                    {group.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
                     ))}
-                  </ul>
+                  </div>
                 </article>
               );
             })}
           </div>
         </section>
 
-        {/* About Section */}
-
         <section className="about-section" id="about">
-          <div className="section-header">
+          <div className="section-container about-grid">
             <div>
-              <span className="section-number">03</span>
-              <h2>About Me</h2>
-            </div>
-          </div>
-
-          <div className="about-grid">
-            <div className="about-main">
-              <p className="large-text">
-                I'm a B.Tech Artificial Intelligence and Data
-                Science student interested in developing
-                intelligent applications and solving practical
-                problems through technology.
+              <SectionHeading
+                label="A LITTLE ABOUT ME"
+                title="Curiosity drives my work."
+              />
+              <p className="about-description">
+                I am pursuing a B.Tech in Artificial Intelligence and Data
+                Science at REVA University, Bengaluru. My interests lie in
+                understanding how intelligent systems work, extracting value
+                from data and creating software that solves meaningful
+                problems.
+              </p>
+              <p className="about-description">
+                I enjoy learning by building. Through projects, experimentation
+                and continuous improvement, I aim to strengthen my technical
+                foundation and grow as an AI and Data Science professional.
               </p>
 
-              <p>
-                My technical interests span Artificial Intelligence,
-                Data Science, Machine Learning and Software
-                Development. I work with Python, databases,
-                APIs and modern development technologies.
-              </p>
-
-              <p>
-                I believe in learning by building. Through
-                independent projects and practical experiences,
-                I'm continuously strengthening my technical
-                foundations and preparing for real-world
-                engineering challenges.
-              </p>
+              <a className="button button-primary" href={`mailto:${EMAIL}`}>
+                Get in Touch <ArrowUpRight size={18} />
+              </a>
             </div>
 
             <div className="about-details">
-              <div>
-                <span>Primary Focus</span>
-                <strong>AI & Data Science</strong>
-              </div>
-
-              <div>
-                <span>Development Interest</span>
-                <strong>Software Engineering</strong>
-              </div>
-
-              <div>
-                <span>University</span>
-                <strong>REVA University</strong>
-              </div>
-
-              <div>
-                <span>Location</span>
-                <strong>Bengaluru, India</strong>
-              </div>
-
-              <div>
-                <span>CGPA</span>
-                <strong>8.3 / 10</strong>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Education Section */}
-
-        <section className="education-section" id="education">
-          <div className="section-header">
-            <div>
-              <span className="section-number">04</span>
-              <h2>Education</h2>
-            </div>
-          </div>
-
-          <div className="education-card">
-            <div className="education-year">
-              2025 — 2029
-            </div>
-
-            <div>
-              <h3>
-                B.Tech — Artificial Intelligence & Data Science
-              </h3>
-
-              <p>REVA University · Bengaluru</p>
-            </div>
-
-            <div className="education-score">
-              <span>Current CGPA</span>
-              <strong>8.3 / 10</strong>
-            </div>
-          </div>
-        </section>
-
-        {/* Certifications Section */}
-
-        <section
-          className="certifications-section"
-          id="certifications"
-        >
-          <div className="section-header">
-            <div>
-              <span className="section-number">05</span>
-              <h2>Certifications & Simulations</h2>
-            </div>
-          </div>
-
-          <div className="certifications-grid">
-            {certifications.map((certification, index) => (
-              <article
-                className="certification-card"
-                key={certification.title}
-              >
-                <div className="certification-index">
-                  {String(index + 1).padStart(2, "0")}
+              <div className="detail-item">
+                <GraduationCap size={22} />
+                <div>
+                  <span>EDUCATION</span>
+                  <strong>B.Tech · Artificial Intelligence & Data Science</strong>
                 </div>
+              </div>
 
+              <div className="detail-item">
+                <MapPin size={22} />
+                <div>
+                  <span>LOCATION</span>
+                  <strong>Bengaluru, India</strong>
+                </div>
+              </div>
+
+              <div className="detail-item">
+                <BriefcaseBusiness size={22} />
+                <div>
+                  <span>INTERESTS</span>
+                  <strong>AI · Data Science · Software Development</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-container content-section" id="education">
+          <SectionHeading
+            label="ACADEMIC BACKGROUND"
+            title="Education"
+          />
+
+          <article className="education-card">
+            <div className="education-icon">
+              <GraduationCap size={27} />
+            </div>
+            <div className="education-content">
+              <span className="education-period">2025 — 2029</span>
+              <h3>Bachelor of Technology</h3>
+              <p>Artificial Intelligence and Data Science</p>
+              <span className="education-institution">REVA University · Bengaluru</span>
+            </div>
+            <div className="education-score">
+              <strong>8.3</strong>
+              <span>CGPA / 10</span>
+            </div>
+          </article>
+        </section>
+
+        <section className="section-container content-section" id="certifications">
+          <SectionHeading
+            label="CONTINUOUS LEARNING"
+            title="Certifications & Simulations"
+            description="Courses and practical job simulations that have contributed to my learning."
+          />
+
+          <div className="certification-grid">
+            {certifications.map((certification, index) => (
+              <article className="certification-card" key={certification.title}>
+                <span className="certification-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <div>
                   <h3>{certification.title}</h3>
-                  <p>{certification.description}</p>
+                  <p>{certification.issuer}</p>
                 </div>
+                <ArrowUpRight size={18} />
               </article>
             ))}
           </div>
         </section>
 
-        {/* Contact Section */}
-
         <section className="contact-section" id="contact">
-          <div className="contact-inner">
-            <span className="section-number">06</span>
-
-            <h2>
-              Let's build
-              <br />
-              something <em>meaningful.</em>
-            </h2>
-
+          <div className="section-container contact-inner">
+            <span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span>
+            <h2>Let's build something meaningful.</h2>
             <p>
-              I'm open to internship opportunities,
-              collaborations and projects in Artificial
-              Intelligence, Data Science and Software Development.
+              I'm open to connecting, exchanging ideas and exploring
+              opportunities in AI, Data Science and software development.
             </p>
 
-            <div className="contact-actions">
-              <a
-                href={`mailto:${EMAIL}`}
-                className="button button-primary"
-              >
-                <Mail size={18} />
-                Email Me
-              </a>
+            <a className="button button-primary" href={`mailto:${EMAIL}`}>
+              <Mail size={18} /> Get in Touch <ArrowUpRight size={18} />
+            </a>
 
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-secondary"
-              >
-                <Linkedin size={18} />
-                LinkedIn
+            <div className="contact-socials">
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+                <Github size={19} /> GitHub
               </a>
-
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-secondary"
-              >
-                <Github size={18} />
-                GitHub
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                <Linkedin size={19} /> LinkedIn
+              </a>
+              <a href={`mailto:${EMAIL}`}>
+                <Mail size={19} /> Email
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-
       <footer className="footer">
-        <span>© 2026 Prajwal G N</span>
-
-        <span>
-          AI · Data Science · Software Development
-        </span>
-
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-          <ArrowUpRight size={14} />
-        </a>
+        <div className="section-container footer-inner">
+          <a className="brand" href="#home">
+            <span className="brand-mark">P</span>
+            <span>Prajwal G N<span className="brand-dot">.</span></span>
+          </a>
+          <p>Designed and developed by Prajwal G N.</p>
+          <span>© {new Date().getFullYear()} All rights reserved.</span>
+        </div>
       </footer>
     </div>
   );
