@@ -5,6 +5,9 @@ import {
   Database,
   Code2,
   BarChart3,
+  Github,
+  Linkedin,
+  ExternalLink,
 } from "lucide-react";
 
 const LINKEDIN_URL =
@@ -12,34 +15,43 @@ const LINKEDIN_URL =
 
 const GITHUB_URL = "https://github.com/PrajwalGN-35";
 
+const EMAIL = "prajwalgnprajwal7@gmail.com";
+
 const projects = [
   {
     number: "01",
     title: "Enterprise Data Reconciliation Engine",
+    subtitle: "DATA ENGINEERING · DATA QUALITY",
     description:
-      "A data-focused project exploring structured data processing, validation, reconciliation, and reliable analytical workflows.",
-    tags: ["Python", "Data Processing", "Analytics"],
+      "An enterprise-focused data quality and cross-system reconciliation platform designed to identify inconsistencies, validate records, resolve matching ambiguities, and prioritize data discrepancies across systems.",
+    tags: [
+      "Python",
+      "Pandas",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Pytest",
+    ],
+    status: "Active Development",
+    github:
+      "https://github.com/PrajwalGN-35/enterprise-data-reconciliation-engine",
   },
   {
     number: "02",
-    title: "Deloitte Technology Simulation",
+    title: "Nova Studio / Nova AI",
+    subtitle: "ARTIFICIAL INTELLIGENCE · GENERATIVE AI",
     description:
-      "Completed a Deloitte technology job simulation involving telemetry data transformation and a machine-health monitoring dashboard proposal.",
-    tags: ["Python", "JSON", "Telemetry", "Data Analysis"],
-  },
-  {
-    number: "03",
-    title: "NovaStudio",
-    description:
-      "A web development project focused on creating a modern and responsive digital experience.",
-    tags: ["HTML", "CSS", "JavaScript", "Web Development"],
-  },
-  {
-    number: "04",
-    title: "2D Graphics Editor",
-    description:
-      "A C/C++ based graphics project exploring object-oriented programming and 2D graphical operations.",
-    tags: ["C/C++", "OOP", "Graphics"],
+      "An AI-powered business and startup strategy platform designed to help users evaluate ideas, develop strategies, and make informed business decisions through LLM-powered intelligence.",
+    tags: [
+      "Artificial Intelligence",
+      "LLM Integration",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "API Development",
+    ],
+    status: "In Development",
+    github: "https://github.com/PrajwalGN-35/NOVASTUDIO",
   },
 ];
 
@@ -50,6 +62,7 @@ const skills = [
     items: [
       "Artificial Intelligence",
       "Generative AI",
+      "LLM Integration",
       "AI Agents",
       "Prompt Engineering",
       "Microsoft Foundry",
@@ -57,35 +70,42 @@ const skills = [
   },
   {
     icon: Database,
-    title: "Data Science",
+    title: "Data Science & Engineering",
     items: [
-      "Data Analysis",
       "Python",
       "Pandas",
+      "NumPy",
+      "Data Analysis",
       "Data Visualization",
-      "SQL",
+      "PostgreSQL",
+      "MySQL",
     ],
   },
   {
     icon: Code2,
-    title: "Programming",
+    title: "Programming & Development",
     items: [
       "Python",
-      "C/C++",
+      "C / C++",
       "JavaScript",
-      "Object-Oriented Programming",
-      "Git",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "FastAPI",
+      "REST APIs",
     ],
   },
   {
     icon: BarChart3,
     title: "Tools & Technologies",
     items: [
-      "GitHub",
-      "APIs",
-      "Web Development",
-      "Data Processing",
+      "Git & GitHub",
+      "SQLAlchemy",
+      "Pytest",
+      "Database Management",
+      "API Testing",
       "Machine Learning",
+      "Data Processing",
     ],
   },
 ];
@@ -100,7 +120,7 @@ const certifications = [
     description: "AI-powered financial chatbot and data analysis",
   },
   {
-    title: "Technology Job Simulation",
+    title: "Deloitte Technology Job Simulation",
     description: "Data processing and telemetry analysis",
   },
   {
@@ -120,6 +140,8 @@ const certifications = [
 function App() {
   return (
     <div className="site-shell">
+      {/* Navigation */}
+
       <nav className="nav">
         <div className="nav-inner">
           <a href="#home" className="logo">
@@ -131,7 +153,9 @@ function App() {
             <a href="#skills">Skills</a>
             <a href="#about">About</a>
             <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
+
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -144,26 +168,29 @@ function App() {
       </nav>
 
       <main>
+        {/* Hero Section */}
+
         <section className="hero" id="home">
           <div className="hero-inner">
             <div className="hero-label">
               <span className="status-dot"></span>
-              DATA SCIENCE & AI
+              AI · DATA SCIENCE · SOFTWARE DEVELOPMENT
             </div>
 
             <h1>
               Building with
               <br />
-              <em>data.</em> Thinking
+              <em>technology.</em>
               <br />
-              with <em>AI.</em>
+              Thinking with <em>AI.</em>
             </h1>
 
             <div className="hero-bottom">
               <p className="hero-description">
-                I'm Prajwal G N, an aspiring Data Scientist and AI enthusiast
-                exploring intelligent systems, data-driven solutions, and
-                practical machine learning applications.
+                I'm Prajwal G N, an AI, Data Science and Software
+                Development enthusiast focused on building practical
+                solutions, intelligent systems and technology-driven
+                applications.
               </p>
 
               <div className="hero-actions">
@@ -178,6 +205,7 @@ function App() {
                   rel="noopener noreferrer"
                   className="button button-secondary"
                 >
+                  <Github size={18} />
                   GitHub
                 </a>
               </div>
@@ -185,25 +213,34 @@ function App() {
           </div>
         </section>
 
+        {/* Projects Section */}
+
         <section className="projects-section" id="projects">
           <div className="section-header">
             <div>
               <span className="section-number">01</span>
-              <h2>Selected Projects</h2>
+              <h2>Featured Projects</h2>
             </div>
 
             <p>
-              Projects and practical work across data, AI, programming, and
-              web development.
+              Two major projects reflecting my interests in
+              Data Engineering, Artificial Intelligence and
+              Software Development.
             </p>
           </div>
 
           <div className="projects-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
-                <div className="project-number">{project.number}</div>
+                <div className="project-number">
+                  {project.number}
+                </div>
 
                 <div className="project-content">
+                  <span className="project-category">
+                    {project.subtitle}
+                  </span>
+
                   <h3>{project.title}</h3>
 
                   <p>{project.description}</p>
@@ -213,22 +250,42 @@ function App() {
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
+
+                  <div className="project-footer">
+                    <span className="project-status">
+                      {project.status}
+                    </span>
+
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                      aria-label={`View ${project.title} on GitHub`}
+                    >
+                      <Github size={17} />
+                      View Repository
+                      <ExternalLink size={15} />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
+        {/* Skills Section */}
+
         <section className="skills-section" id="skills">
           <div className="section-header">
             <div>
               <span className="section-number">02</span>
-              <h2>Skills</h2>
+              <h2>Technical Skills</h2>
             </div>
 
             <p>
-              Technologies and areas I'm actively developing through
-              coursework, simulations, and projects.
+              Technologies, programming languages and tools
+              I work with and continuously develop.
             </p>
           </div>
 
@@ -255,6 +312,8 @@ function App() {
           </div>
         </section>
 
+        {/* About Section */}
+
         <section className="about-section" id="about">
           <div className="section-header">
             <div>
@@ -266,23 +325,37 @@ function App() {
           <div className="about-grid">
             <div className="about-main">
               <p className="large-text">
-                I am a B.Tech Artificial Intelligence & Data Science student
-                interested in building practical solutions using data,
-                artificial intelligence, and machine learning.
+                I'm a B.Tech Artificial Intelligence and Data
+                Science student interested in developing
+                intelligent applications and solving practical
+                problems through technology.
               </p>
 
               <p>
-                I enjoy working with Python, data analysis, programming, APIs,
-                and modern AI tools. My goal is to continue developing
-                real-world technical skills through internships, projects, and
-                collaborative work.
+                My technical interests span Artificial Intelligence,
+                Data Science, Machine Learning and Software
+                Development. I work with Python, databases,
+                APIs and modern development technologies.
+              </p>
+
+              <p>
+                I believe in learning by building. Through
+                independent projects and practical experiences,
+                I'm continuously strengthening my technical
+                foundations and preparing for real-world
+                engineering challenges.
               </p>
             </div>
 
             <div className="about-details">
               <div>
-                <span>Focus</span>
-                <strong>Data Science & AI</strong>
+                <span>Primary Focus</span>
+                <strong>AI & Data Science</strong>
+              </div>
+
+              <div>
+                <span>Development Interest</span>
+                <strong>Software Engineering</strong>
               </div>
 
               <div>
@@ -303,6 +376,8 @@ function App() {
           </div>
         </section>
 
+        {/* Education Section */}
+
         <section className="education-section" id="education">
           <div className="section-header">
             <div>
@@ -312,10 +387,15 @@ function App() {
           </div>
 
           <div className="education-card">
-            <div className="education-year">2025 — 2029</div>
+            <div className="education-year">
+              2025 — 2029
+            </div>
 
             <div>
-              <h3>B.Tech — Artificial Intelligence & Data Science</h3>
+              <h3>
+                B.Tech — Artificial Intelligence & Data Science
+              </h3>
+
               <p>REVA University · Bengaluru</p>
             </div>
 
@@ -326,7 +406,12 @@ function App() {
           </div>
         </section>
 
-        <section className="certifications-section">
+        {/* Certifications Section */}
+
+        <section
+          className="certifications-section"
+          id="certifications"
+        >
           <div className="section-header">
             <div>
               <span className="section-number">05</span>
@@ -336,7 +421,10 @@ function App() {
 
           <div className="certifications-grid">
             {certifications.map((certification, index) => (
-              <article className="certification-card" key={index}>
+              <article
+                className="certification-card"
+                key={certification.title}
+              >
                 <div className="certification-index">
                   {String(index + 1).padStart(2, "0")}
                 </div>
@@ -350,6 +438,8 @@ function App() {
           </div>
         </section>
 
+        {/* Contact Section */}
+
         <section className="contact-section" id="contact">
           <div className="contact-inner">
             <span className="section-number">06</span>
@@ -357,17 +447,18 @@ function App() {
             <h2>
               Let's build
               <br />
-              something <em>useful.</em>
+              something <em>meaningful.</em>
             </h2>
 
             <p>
-              I'm currently looking for internship opportunities in Data
-              Science, Artificial Intelligence, and related fields.
+              I'm open to internship opportunities,
+              collaborations and projects in Artificial
+              Intelligence, Data Science and Software Development.
             </p>
 
             <div className="contact-actions">
               <a
-                href="mailto:prajwalgnprajwal7@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="button button-primary"
               >
                 <Mail size={18} />
@@ -380,6 +471,7 @@ function App() {
                 rel="noopener noreferrer"
                 className="button button-secondary"
               >
+                <Linkedin size={18} />
                 LinkedIn
               </a>
 
@@ -389,6 +481,7 @@ function App() {
                 rel="noopener noreferrer"
                 className="button button-secondary"
               >
+                <Github size={18} />
                 GitHub
               </a>
             </div>
@@ -396,10 +489,14 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer">
-        <span>© 2026 PGN</span>
+      {/* Footer */}
 
-        <span>Data Science · AI · Machine Learning</span>
+      <footer className="footer">
+        <span>© 2026 Prajwal G N</span>
+
+        <span>
+          AI · Data Science · Software Development
+        </span>
 
         <a
           href={GITHUB_URL}
@@ -407,6 +504,7 @@ function App() {
           rel="noopener noreferrer"
         >
           GitHub
+          <ArrowUpRight size={14} />
         </a>
       </footer>
     </div>
